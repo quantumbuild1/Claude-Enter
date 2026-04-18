@@ -4,9 +4,9 @@ export interface Database {
   public: {
     Tables: {
       users: {
-        Row: { id: string; email: string; plan: 'free' | 'pro' | 'team'; created_at: string }
-        Insert: { id: string; email: string; plan?: 'free' | 'pro' | 'team'; created_at?: string }
-        Update: { plan?: 'free' | 'pro' | 'team' }
+        Row: { id: string; email: string; plan: 'free' | 'pro' | 'team'; stripe_customer_id: string | null; created_at: string }
+        Insert: { id: string; email: string; plan?: 'free' | 'pro' | 'team'; stripe_customer_id?: string | null; created_at?: string }
+        Update: { plan?: 'free' | 'pro' | 'team'; stripe_customer_id?: string | null }
       }
       github_accounts: {
         Row: {

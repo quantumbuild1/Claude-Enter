@@ -2,7 +2,15 @@ import { createMiddlewareClient } from '@supabase/auth-helpers-nextjs'
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
-const PUBLIC_ROUTES = ['/', '/login', '/signup', '/api/auth/github', '/api/webhooks/github']
+const PUBLIC_ROUTES = [
+  '/',
+  '/login',
+  '/signup',
+  '/auth/callback',
+  '/api/auth/github',
+  '/api/webhooks/github',
+  '/api/stripe/webhook',
+]
 
 export async function middleware(req: NextRequest) {
   const res = NextResponse.next()
